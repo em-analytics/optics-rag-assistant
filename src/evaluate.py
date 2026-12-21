@@ -13,7 +13,7 @@ from src.generate import MODEL, RAGAssistant, response_text
 
 QUESTIONS_FILE = Path("eval/test_questions.csv")
 RESULTS_DIR = Path("eval/results")
-K = 5
+K = 10
 REFUSAL = "not in the documents"
 
 JUDGE_PROMPT = """You grade answers from a question-answering system against a reference answer written by an expert.
@@ -115,6 +115,7 @@ def main() -> None:
 
     print(f"\nRetrieval ({len(with_gold)} answerable questions with a source page)")
     print(f"  hit@1: {sum(1 for x in ranks if x == 1) / n:.0%}")
+    print(f"  hit@5: {sum(1 for x in ranks if x and x <= 5) / n:.0%}")
     print(f"  hit@{K}: {sum(1 for x in ranks if x) / n:.0%}")
     print(f"  MRR:   {sum(1 / x for x in ranks if x) / n:.2f}")
     print(f"\nAnswers ({len(answerable)} answerable)")
