@@ -2,7 +2,7 @@
 
 A retrieval-augmented generation (RAG) system that answers questions about optics, photonics and light-emitting devices from a corpus of 14 openly licensed research papers, with citations to the exact file and page. It comes with an expert-written evaluation set and a series of measured experiments.
 
-Built by Esha Mishra (Ph.D., Physics) as an applied AI project combining domain expertise in optoelectronics with LLM engineering.
+![Optics RAG Assistant web interface](docs/screenshot.png)
 
 ## Highlights
 
