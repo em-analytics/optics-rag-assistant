@@ -4,3 +4,4 @@ pymupdf==1.27.2.3
 sentence-transformers
 anthropic
 python-dotenv
+rank-bm25
