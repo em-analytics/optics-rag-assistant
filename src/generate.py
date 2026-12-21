@@ -20,7 +20,7 @@ def response_text(message) -> str:
 
 
 class RAGAssistant:
-    def __init__(self, k: int = 5) -> None:
+    def __init__(self, k: int = 10) -> None:
         load_dotenv()  # reads ANTHROPIC_API_KEY from .env
         self.retriever = Retriever()
         self.client = anthropic.Anthropic()
