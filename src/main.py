@@ -1,9 +1,13 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from src.generate import RAGAssistant
+
+STATIC_DIR = Path(__file__).parent / "static"
 
 
 @asynccontextmanager
@@ -28,7 +32,7 @@ class Answer(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Optics RAG Assistant is running"}
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/health")
