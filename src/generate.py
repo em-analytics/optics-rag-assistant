@@ -14,6 +14,11 @@ If the excerpts do not contain the answer, reply exactly: Not in the documents.
 Keep answers to a few sentences."""
 
 
+def response_text(message) -> str:
+    """Join the text parts of a Claude response (skipping any 'thinking' parts)."""
+    return "".join(block.text for block in message.content if block.type == "text").strip()
+
+
 class RAGAssistant:
     def __init__(self, k: int = 5) -> None:
         load_dotenv()  # reads ANTHROPIC_API_KEY from .env
@@ -29,12 +34,12 @@ class RAGAssistant:
         )
         message = self.client.messages.create(
             model=MODEL,
-            max_tokens=500,
+            max_tokens=2000,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": f"Excerpts:\n\n{excerpts}\n\nQuestion: {question}"}],
         )
         sources = [f"[{i}] {hit['source_file']}, page {hit['page']}" for i, hit in enumerate(hits, start=1)]
-        return {"question": question, "answer": message.content[0].text, "sources": sources}
+        return {"question": question, "answer": response_text(message), "sources": sources}
 
 
 if __name__ == "__main__":
