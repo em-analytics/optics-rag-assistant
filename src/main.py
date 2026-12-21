@@ -1,7 +1,19 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-app = FastAPI(title="Optics RAG Assistant")
+from src.generate import RAGAssistant
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Load the embedding model, embeddings and API client once, at startup
+    app.state.assistant = RAGAssistant()
+    yield
+
+
+app = FastAPI(title="Optics RAG Assistant", lifespan=lifespan)
 
 
 class Question(BaseModel):
@@ -26,9 +38,4 @@ def health():
 
 @app.post("/ask", response_model=Answer)
 def ask(q: Question):
-    # Placeholder: the RAG pipeline will go here in Week 2
-    return Answer(
-        question=q.question,
-        answer="RAG pipeline not built yet.",
-        sources=[],
-    )
+    return Answer(**app.state.assistant.answer(q.question))
