@@ -129,6 +129,20 @@ uvicorn src.main:app --reload
 python -m src.evaluate
 ```
 
+### Run with Docker
+
+Build the index first (steps 1–4 above), then:
+
+```bash
+docker build -t optics-rag-assistant .
+docker run -p 8000:8000 --env-file .env \
+  -v "$(pwd)/data/processed:/app/data/processed:ro" \
+  optics-rag-assistant
+```
+
+Open http://127.0.0.1:8000/docs. The API key is passed in at runtime and never built into the image; the processed data is mounted read-only.
+
+
 ## Data and licensing
 
 The corpus is 14 arXiv papers, each verified as **CC BY 4.0** on its arXiv page. Full attribution (authors, titles, links) is in [`data/sources.md`](data/sources.md). The PDFs and processed text are not redistributed in this repository; they can be downloaded from the links listed there. A textbook was considered and excluded because its terms do not permit use in AI systems without permission.
