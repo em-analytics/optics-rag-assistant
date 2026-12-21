@@ -122,8 +122,7 @@ python src/embed.py
 # 5. Ask a question
 python -m src.generate "How does the SiPM dark count rate change with temperature?"
 
-# 6. Or run the API, then open http://127.0.0.1:8000/docs
-uvicorn src.main:app --reload
+# 6. Or run the web app, then open http://127.0.0.1:8000 (API docs at /docs)
 
 # 7. Run the evaluation
 python -m src.evaluate
