@@ -34,7 +34,7 @@ flowchart LR
 | Embeddings | `BAAI/bge-small-en-v1.5` (384 dimensions), run locally |
 | Retrieval | Hybrid: cosine similarity + BM25 keyword search, merged with reciprocal rank fusion; top 10 chunks |
 | Generation | Claude (`claude-sonnet-5-5`) with a system prompt that restricts answers to the excerpts and requires numbered citations |
-| API | FastAPI: `GET /health`, `POST /ask` returning `{question, answer, sources}` |
+| API | FastAPI: `GET /` (web page), `GET /health`, `POST /ask` returning `{question, answer, sources}` |
 
 ## Results
 
@@ -122,11 +122,24 @@ python src/embed.py
 # 5. Ask a question
 python -m src.generate "How does the SiPM dark count rate change with temperature?"
 
-# 6. Or run the web app, then open http://127.0.0.1:8000 (API docs at /docs)
-
-# 7. Run the evaluation
+# 6. Run the evaluation
 python -m src.evaluate
 ```
+
+### Run the web app
+
+Start the server from the project folder:
+
+```bash
+uvicorn src.main:app --reload
+```
+
+When the terminal shows `Application startup complete`, open:
+
+- http://127.0.0.1:8000 for the web page
+- http://127.0.0.1:8000/docs for the interactive API docs
+
+The page is only available while the server is running. If the browser says "This site can't be reached", start the server again. Press `Ctrl+C` in the terminal to stop it.
 
 ### Run with Docker
 
@@ -141,10 +154,9 @@ docker run -p 8000:8000 --env-file .env \
 
 Open http://127.0.0.1:8000/docs. The API key is passed in at runtime and never built into the image; the processed data is mounted read-only.
 
-
 ## Data and licensing
 
-The corpus is 14 arXiv papers, each verified as **CC BY 4.0** on its arXiv page. Full attribution (authors, titles, links) is in [`data/sources.md`](data/sources.md). The PDFs and processed text are not redistributed in this repository; they can be downloaded from the links listed there. A textbook was considered and excluded because its terms do not permit use in AI systems without permission.
+The corpus is 14 arXiv papers, each verified as **CC BY 4.0** on its arXiv page. Full attribution (authors, titles, links) is in [`data/sources.md`](data/sources.md). The PDFs and processed text are not redistributed in this repository; they can be downloaded from the links listed there.
 
 ## Tech stack
 
