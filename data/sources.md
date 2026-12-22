@@ -22,7 +22,4 @@ Each source is used under the license listed below. Licenses verified on each pa
 | arxiv_2103.11064v1.pdf | 2103.11064 | Enhanced Light-Matter Interaction in Two-Dimensional Transition Metal Dichalcogenides | Lujun Huang et al. | https://arxiv.org/abs/2103.11064 | CC BY 4.0 | yes |
 | arxiv_2102.08707v3.pdf | 2102.08707 | Safety Analysis for Laser-based Optical Wireless Communications: A Tutorial | Mohammad Dehghani Soltani et al. | https://arxiv.org/abs/2102.08707 | CC BY 4.0 | yes |
 
-## DOE reports
-
-| File | Title | Link | Notice checked | Downloaded |
-|---|---|---|---|---|
+All papers are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their text was extracted and split into chunks for search, and short excerpts may appear in the evaluation results; the PDFs are not redistributed here.
